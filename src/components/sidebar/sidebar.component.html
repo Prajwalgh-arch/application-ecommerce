@@ -1,0 +1,13 @@
+<div class="bg-gray-100 p-4 rounded shadow space-y-4 ml-0 md:ml-[130px]">
+  @for (cat of categories; track cat.slug) {
+    <a
+      [routerLink]="['/category', cat.slug]"
+      class="flex justify-between items-center cursor-pointer hover:text-red-500"
+    >
+      <span>{{ cat.name }}</span>
+      @if (cat.hasIcon) {
+        <i class="fa-solid fa-chevron-right text-xs"></i>
+      }
+    </a>
+  }
+</div>

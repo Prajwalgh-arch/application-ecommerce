@@ -1,0 +1,23 @@
+@if (breadcrumbs.length > 0) {
+    <nav class="text-sm text-gray-600 ml-0 md:ml-[10px] lg:mr-[25px] overflow-x-auto whitespace-nowrap">
+
+    <ul class="flex items-center space-x-2">
+      @for (breadcrumb of breadcrumbs; track breadcrumb.url) {
+        <li class="flex items-center">
+          @if (breadcrumb.url !== currentUrl) {
+            <a [routerLink]="breadcrumb.url" class="hover:underline text-gray-500">
+              {{ breadcrumb.label }}
+            </a>
+          } @else {
+            <span class="text-black font-medium">{{ breadcrumb.label }}</span>
+          }
+
+          @if (breadcrumb !== breadcrumbs[breadcrumbs.length - 1]) {
+            <span class="mx-2 text-gray-400">/</span>
+          }
+    
+        </li>
+      }
+    </ul>
+  </nav>
+}

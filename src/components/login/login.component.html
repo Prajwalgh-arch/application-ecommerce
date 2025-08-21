@@ -1,0 +1,43 @@
+
+<div class="flex w-[1005px] h-[781px] mx-auto items-start justify-between mt-[200px]">
+
+  <div class="w-[605px] h-[605px] -mt-[150px] ml-[-268px]">
+    <img src="assets/Side Image.png" alt="Side Image" />
+  </div>
+
+
+  <div class="flex flex-col justify-start gap-[40px] w-[371px] -mt-[80px] -mr-[40px]">
+  
+    <div>
+      <h2 class="text-3xl font-bold">Log in to Exclusive</h2>
+      <p class="text-gray-500">Enter your details below</p>
+    </div>
+
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
+      <input
+        type="text"
+        formControlName="email"
+        placeholder="Email or Phone Number"
+        class="border border-gray-300 rounded px-4 py-2"
+      />
+      <input
+        type="password"
+        formControlName="password"
+        placeholder="Password"
+        class="border border-gray-300 rounded px-4 py-2"
+      />
+
+      <div class="flex justify-between items-center">
+        <button
+          type="submit"
+          class="bg-black text-white px-6 py-2 rounded hover:opacity-90"
+          [disabled]="loginForm.invalid"
+        >
+          Log In
+        </button>
+        <a href="#" class="text-blue-500 text-sm hover:underline">Forget Password?</a>
+      </div>
+    </form>
+  </div>
+</div>

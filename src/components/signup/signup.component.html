@@ -1,0 +1,82 @@
+<div class="relative w-full max-w-[1305px] mx-auto px-4 md:px-6 mt-20 md:mt-[150px] flex flex-col lg:flex-row items-center lg:items-start justify-center gap-10 lg:gap-[129px]">
+
+  <div class="relative w-full lg:w-[60%] -mt-10 md:-mt-20 lg:mt-[-130px] lg:-ml-40">
+    <img
+      src="assets/Side Image.png"
+      alt="Side Image"
+      class="w-full max-w-none object-contain"
+    />
+  </div>
+
+  <form
+    [formGroup]="signupForm"
+    (ngSubmit)="onSubmit()"
+    class="w-full max-w-[371px] flex flex-col gap-10 mt-8 md:mt-[-40px] lg:mt-[-90px] lg:ml-[40px]"
+  >
+   
+    <div>
+      <h2 class="text-3xl font-bold">Create an account</h2>
+      <p class="text-gray-500">Enter your details below</p>
+    </div>
+
+   
+    <div class="flex flex-col gap-4">
+      <input
+        type="text"
+        placeholder="Name"
+        formControlName="name"
+        class="border border-gray-300 rounded px-4 py-2"
+      />
+      <input
+        type="text"
+        placeholder="Email or Phone Number"
+        formControlName="email"
+        class="border border-gray-300 rounded px-4 py-2"
+      />
+      <input
+        type="password"
+        placeholder="Password"
+        formControlName="password"
+        class="border border-gray-300 rounded px-4 py-2"
+      />
+    </div>
+
+  
+    <div class="flex flex-col gap-4">
+      <button
+        type="submit"
+        class="bg-black text-white py-2 rounded hover:opacity-90"
+        [disabled]="signupForm.invalid"
+      >
+        Create Account
+      </button>
+      <button
+        type="button"
+        class="flex items-center justify-center gap-2 border py-2 rounded text-sm"
+      >
+        <i class="fab fa-google text-blue-500 text-lg"></i>
+        Sign up with Google
+      </button>
+    </div>
+
+ 
+    <p class="text-center text-gray-600 text-sm">
+      Already have an account?
+      <a routerLink="/login" class="text-blue-600 font-medium hover:underline">Log in</a>
+    </p>
+  </form>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

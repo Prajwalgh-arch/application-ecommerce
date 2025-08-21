@@ -1,0 +1,139 @@
+<div class="max-w-[1070px] mx-auto p-6">
+  <div class="flex flex-col lg:flex-row gap-8">
+   
+    <div class="w-full lg:w-1/2 flex flex-col items-center lg:ml-[-30px]">
+      <img [src]="selectedImage" [alt]="product.title" class="w-full max-w-md object-contain rounded shadow" />
+      <div class="flex mt-4 space-x-2 overflow-x-auto justify-start lg:-ml-2">
+        @for (img of product.images; track img) {
+          <img 
+            [src]="img"
+            class="w-20 h-20 object-contain border rounded cursor-pointer"
+            (click)="selectImage(img)"
+            [class.border-blue-500]="img === selectedImage" />
+        }
+      </div> 
+    </div>
+
+    <div class="w-full lg:w-1/2 lg:ml-[170px]">
+      <h1 class="text-3xl font-bold mb-2">{{ product.title }}</h1>
+      <div class="flex items-center space-x-4 mb-3">
+
+        <div class="flex text-yellow-400">
+          @for (star of [1, 2, 3, 4, 5]; track star) {
+            <i [ngClass]="getStarClass(star, product.rating)"></i>
+          }
+        </div>
+        <span class="text-gray-600">({{ product.reviewCount }} reviews)</span>
+      </div>
+      <p class="text-2xl text-green-600 font-semibold mb-2">${{ product.price }}</p>
+      <p *ngIf="product.oldPrice" class="line-through text-gray-500 mb-4">${{ product.oldPrice }}</p>
+      <p class="mb-6">{{ product.description }}</p>
+      <button (click)="addToCart(product)"
+              class="mt-4 w-full bg-blue-600 text-white py-1 rounded hover:bg-blue-700">
+        Add To Cart
+      </button>
+    </div>
+  </div>
+
+
+  <div class="mt-16">
+    <h2 class="text-2xl font-bold mb-6">Customer Reviews</h2>
+
+
+    <div class="flex items-center space-x-8 mb-8">
+      <div class="text-center">
+        <p class="text-5xl font-bold text-yellow-400">
+          {{ product.rating?.toFixed(1) }}
+        </p>
+        
+        <p class="text-gray-600">Average Rating</p>
+      </div>
+      <div class="flex flex-col space-y-2 w-full max-w-md">
+        <ng-container *ngFor="let starCount of [5,4,3,2,1]">
+          <div class="flex items-center space-x-2">
+            <span class="w-8 text-sm">{{ starCount }} <i class="fa-solid fa-star text-yellow-400"></i></span>
+            <div class="flex-1 bg-gray-200 rounded h-4">
+              <div class="bg-yellow-400 h-4 rounded" [style.width.%]="getRatingPercentage(starCount)"></div>
+            </div>
+            <span class="w-10 text-sm text-gray-600">{{ getRatingCount(starCount) }}</span>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+
+
+    <div class="space-y-6">
+      @for (review of pagedReviews; track review) {
+        <div class="p-4 border rounded shadow-sm">
+          <div class="flex items-center space-x-4 mb-2">
+            <p class="font-semibold">{{ review.author || 'Anonymous' }}</p>
+            <div class="flex text-yellow-400">
+              @for (star of [1, 2, 3, 4, 5]; track star) {
+                <i [ngClass]="getStarClass(star, review?.rating)"></i>
+              }
+            </div>
+            <span class="text-gray-500 text-sm">{{ review.date | date }}</span>
+          </div>
+          <p>{{ review.comment }}</p>
+        </div>
+      }
+    </div>
+
+
+    <div class="flex justify-center mt-6 space-x-4">
+      <button (click)="previousPage()" [disabled]="currentPage === 1" class="px-4 py-2 border rounded disabled:opacity-50">Previous</button>
+      <button (click)="nextPage()" [disabled]="currentPage === totalPages" class="px-4 py-2 border rounded disabled:opacity-50">Next</button>
+    </div>
+
+
+    <div class="mt-12 p-6 border rounded shadow bg-gray-50 max-w-xl mx-auto">
+      <h3 class="text-xl font-bold mb-4">Add Your Review</h3>
+      <form [formGroup]="reviewForm" (ngSubmit)="submitReview()">
+        <label class="block mb-2 font-semibold">Rating</label>
+        <select formControlName="rating" class="mb-4 w-full p-2 border rounded">
+          <option value="" disabled>Select rating</option>
+          @for (r of [5, 4, 3, 2, 1]; track r) {
+            <option [value]="r">{{ r }} Star{{ r > 1 ? 's' : '' }}</option>
+          }
+        </select>
+        @if (reviewForm.get('rating')?.touched && reviewForm.get('rating')?.invalid) {
+          <div class="text-red-600 mb-2">Rating is required.</div>
+        }
+
+        <label class="block mb-2 font-semibold">Comment</label>
+        <textarea formControlName="comment" rows="4" class="mb-4 w-full p-2 border rounded"></textarea>
+        @if (reviewForm.get('comment')?.touched && reviewForm.get('comment')?.invalid) {
+          <div class="text-red-600 mb-2">Comment is required.</div>
+        }
+
+        <button type="submit" [disabled]="reviewForm.invalid" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition">
+          Submit Review 
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

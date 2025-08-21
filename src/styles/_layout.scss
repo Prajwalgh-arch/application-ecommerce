@@ -1,0 +1,81 @@
+@use 'variables' as *;
+
+
+.container {
+  max-width: 1170px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: $spacing-lg;
+  padding-right: $spacing-lg;
+}
+
+
+
+.carousel-container {
+  width: $carousel-width;
+  height: $carousel-height;
+  position: absolute;
+  top: $carousel-top;
+  left: $carousel-left;
+  opacity: $carousel-opacity;
+  transform: rotate(0deg);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  height: 100%;
+}
+
+.carousel-slide {
+  min-width: 100%;
+  height: 100%;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.carousel-dots {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.5rem;
+
+  .dot {
+    width: $dot-size;
+    height: $dot-size;
+    border-radius: 9999px;
+    cursor: pointer;
+    background-color: $dot-color;
+
+    &.active {
+      background-color: $dot-active-color;
+    }
+  }
+}
+
+
+
+.side-image {
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+  }
+}
+
+

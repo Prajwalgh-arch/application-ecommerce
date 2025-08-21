@@ -1,0 +1,74 @@
+<div class="p-6 max-w-6xl mx-auto lg:ml-[150px]">
+  @if (isCategoryValid) {
+    <h2 class="text-2xl font-bold capitalize mb-6">
+      Products in: {{ categorySlug.replace('-', ' ') }}
+    </h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      @for (product of products; track product.name) {
+        <div
+          class="bg-white p-4 relative shadow rounded cursor-pointer hover:shadow-lg transition"
+          [routerLink]="['/product', product.id]"
+        >
+   
+          @if (product.discount) {
+            <span class="absolute top-2 left-2 bg-red-500 text-white text-xs px-2 py-1 rounded">
+              -{{ product.discount }}%
+            </span>
+          }
+
+          <div class="absolute top-2 right-2 flex flex-col gap-2">
+            <button class="text-gray-500 hover:text-red-500" (click)="$event.stopPropagation(); addToWishlist(product)">
+              <i class="fa-solid fa-heart text-lg"></i>
+            </button>
+            <button class="text-gray-500 hover:text-blue-500" (click)="$event.stopPropagation(); addToCart(product)">
+              <i class="fa-solid fa-cart-shopping text-lg"></i>
+            </button>
+          </div>
+
+         
+          <img
+            [src]="product.imageUrl"
+            [alt]="product.name"
+            class="h-40 w-full object-contain mb-4"
+          />
+
+      
+          <h3 class="text-sm font-semibold mb-2">{{ product.name }}</h3>
+
+          
+          <div class="flex items-center gap-2 text-sm mb-1">
+            <span class="text-green-600 font-bold">${{ product.price }}</span>
+            @if (product.oldPrice) {
+              <span class="line-through text-gray-500">${{ product.oldPrice }}</span>
+            }
+          </div>
+
+     
+<div class="text-xs text-yellow-500 flex items-center">
+  @for (star of [1, 2, 3, 4, 5]; track star) {
+    <i class="fa-solid" [ngClass]="star <= (product.rating ?? 0) ? 'fa-star' : 'fa-star-half-stroke'"></i>
+  }
+  <span class="ml-1 text-gray-500">{{ product.rating ?? 0 }}</span>
+</div>
+      <button
+            (click)="$event.stopPropagation(); addToCart(product)"
+            class="mt-4 w-full bg-blue-600 text-white py-1 rounded hover:bg-blue-700"
+          >
+            Add To Cart
+          </button>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="text-center text-gray-600 mt-10">
+      <h2 class="text-2xl font-bold mb-2">Category Not Found</h2>
+      <p>
+        Please check the URL or
+        <a routerLink="/" class="text-blue-500 underline">go back</a>.
+      </p>
+    </div>
+  }
+</div>
+
+

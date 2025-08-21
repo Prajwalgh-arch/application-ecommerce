@@ -1,0 +1,39 @@
+// $green-500: #10b981;
+// $gray-700: #374151;
+// $transition-speed: 0.3s;
+
+// Colors
+$chevron-color: #1f2937; // Tailwind gray-800
+$icon-color: #6b7280;     // Tailwind gray-500
+$hover-color: #2563eb;    // Tailwind blue-600
+
+// Typography
+$font-bold: 700;
+$font-base: 1rem;
+$font-lg: 1.125rem;
+
+// Spacing
+$spacing-sm: 0.5rem;
+$spacing-md: 1rem;
+$spacing-lg: 1.5rem;
+
+// Sizes
+$header-height: 88px;
+$sidebar-width: 217px;
+
+
+$carousel-width: 892px;
+$carousel-height: 344px;
+$carousel-top: 160px;    // was 182px → moved up
+$carousel-left: 440px;   // was 413px → moved right
+$carousel-opacity: 1;
+$dot-size: 12px;
+$dot-color: #d1d5db;
+$dot-active-color: #ffffff;
+$spacing-lg: 2rem; // or whatever spacing you prefer
+
+
+$primary-color: #2563eb; // Tailwind blue-600
+$secondary-color: #6b7280; // Tailwind gray-500
+$card-radius: 0.5rem;
+$card-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
